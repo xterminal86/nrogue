@@ -37,6 +37,12 @@ endif()
 option(USE_SDL "Build with SDL2" false)
 option(BUILD_TESTS "Allow various test executables appear in targets list" false)
 
+if (USE_SDL)
+  add_definitions(-DUSE_SDL)
+
+  option(STATIC_SDL "Link against static SDL2" false)
+endif()
+
 message("CMAKE_BUILD_TYPE = '${CMAKE_BUILD_TYPE}'")
 
 if (${CMAKE_BUILD_TYPE} MATCHES Release)
@@ -45,11 +51,21 @@ else()
   add_definitions(-DDEBUG_BUILD)
 endif()
 
-if (USE_SDL)
-  find_package(SDL2 REQUIRED)
-  message("*** SDL2 library found at: '${SDL2_INCLUDE_DIRS}'")
-  message("*** SDL2_LIBRARIES:        '${SDL2_LIBRARIES}'")
-  add_definitions(-DUSE_SDL)
+if (USE_SDL)  
+  if (NOT STATIC_SDL)
+    find_package(SDL2 REQUIRED)
+    message("*** SDL2 library found at: '${SDL2_INCLUDE_DIRS}'")
+    message("*** SDL2_LIBRARIES:        '${SDL2_LIBRARIES}'")
+  else()
+    add_definitions(-DSTATIC_SDL)
+
+    set(SDL_SHARED   OFF CACHE BOOL "" FORCE)
+    set(SDL_STATIC   ON  CACHE BOOL "" FORCE)
+    set(SDL_TEST     OFF CACHE BOOL "" FORCE)
+    set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+
+    add_subdirectory(third_party/SDL)
+  endif()
 else()
   find_package(Curses REQUIRED)
   message("*** curses library found at: '${CURSES_INCLUDE_DIRS}'")
@@ -121,6 +137,20 @@ list(SORT SOURCES)
 #
 add_library(${OBJECT_LIB_NAME} OBJECT ${SOURCES})
 
+if (USE_SDL)
+  if (NOT STATIC_SDL)
+    target_include_directories(${OBJECT_LIB_NAME} PRIVATE ${SDL2_INCLUDE_DIRS})
+  else()
+    target_include_directories(
+      ${OBJECT_LIB_NAME}
+      PRIVATE
+      third_party/SDL/include
+    )
+  endif()
+else()
+  target_include_directories(${OBJECT_LIB_NAME} PRIVATE ${CURSES_INCLUDE_DIRS})
+endif()
+
 # ==============================================================================
 
 if (BUILD_TESTS)
@@ -146,9 +176,7 @@ else()
   )
 endif()
 
-if (USE_SDL)
-  include_directories(${SDL2_INCLUDE_DIRS})
-
+if (USE_SDL)  
   if (WIN32)
     target_link_libraries(
       ${TARGET_NAME}     
@@ -160,10 +188,18 @@ if (USE_SDL)
       ${SDL2_LIBRARY}
     )
   else()
-    target_link_libraries(${TARGET_NAME} ${SDL2_LIBRARIES})
+    if (NOT STATIC_SDL)
+      target_link_libraries(${TARGET_NAME} PRIVATE ${SDL2_LIBRARIES})
+    else()
+      target_link_libraries(
+        ${TARGET_NAME}
+        PRIVATE
+        SDL2::SDL2main
+        SDL2::SDL2-static
+      )
+    endif()
   endif()
-
 else()
-  include_directories(${CURSES_INCLUDE_DIRS})
+  target_include_directories(${TARGET_NAME} PRIVATE ${CURSES_INCLUDE_DIRS})
   target_link_libraries(${TARGET_NAME} ${CURSES_LIBRARIES})
 endif()

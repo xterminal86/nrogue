@@ -2,6 +2,11 @@ cmake_minimum_required(VERSION 3.12)
 set (CMAKE_CXX_STANDARD 17)
 set (CMAKE_CXX_STANDARD_REQUIRED On)
 
+#
+# FYI: passing empty string to target_link_libraries() instead of an actual
+# library does nothing, so tests will actually compile if project has STATIC_SDL
+# on.
+#
 add_subdirectory(general-tests)
 add_subdirectory(dg-tunneler)
 add_subdirectory(dg-tunneler-bt)

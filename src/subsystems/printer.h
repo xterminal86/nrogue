@@ -8,7 +8,11 @@
 #ifndef USE_SDL
 #include <ncurses.h>
 #else
-#include "SDL2/SDL.h"
+  #ifdef STATIC_SDL
+  #include "SDL.h"
+  #else
+  #include <SDL2/SDL.h>
+  #endif
 #endif
 
 #include "position.h"
