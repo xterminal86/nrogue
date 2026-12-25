@@ -141,16 +141,16 @@ add_library(${OBJECT_LIB_NAME} OBJECT ${SOURCES})
 
 if (USE_SDL)
   if (NOT STATIC_SDL)
-    target_include_directories(${OBJECT_LIB_NAME} PRIVATE ${SDL2_INCLUDE_DIRS})
+    target_include_directories(${OBJECT_LIB_NAME} PUBLIC ${SDL2_INCLUDE_DIRS})
   else()
     target_include_directories(
       ${OBJECT_LIB_NAME}
-      PRIVATE
+      PUBLIC
       third_party/SDL/include
     )
   endif()
 else()
-  target_include_directories(${OBJECT_LIB_NAME} PRIVATE ${CURSES_INCLUDE_DIRS})
+  target_include_directories(${OBJECT_LIB_NAME} PUBLIC ${CURSES_INCLUDE_DIRS})
 endif()
 
 # ==============================================================================
@@ -191,17 +191,17 @@ if (USE_SDL)
     )
   else()
     if (NOT STATIC_SDL)
-      target_link_libraries(${TARGET_NAME} PRIVATE ${SDL2_LIBRARIES})
+      target_link_libraries(${TARGET_NAME} PUBLIC ${SDL2_LIBRARIES})
     else()
       target_link_libraries(
         ${TARGET_NAME}
-        PRIVATE
+        PUBLIC
         SDL2::SDL2main
         SDL2::SDL2-static
       )
     endif()
   endif()
 else()
-  target_include_directories(${TARGET_NAME} PRIVATE ${CURSES_INCLUDE_DIRS})
+  target_include_directories(${TARGET_NAME} PUBLIC ${CURSES_INCLUDE_DIRS})
   target_link_libraries(${TARGET_NAME} ${CURSES_LIBRARIES})
 endif()
