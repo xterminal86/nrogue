@@ -25,6 +25,13 @@ jobs:
 
     # --------------------------------------------------------------------------
 
+    - name: PRINTOUT
+      run: |
+           ls -la
+           ls -la third_party/
+
+    # --------------------------------------------------------------------------
+
     - name: INSTALL LIBRARIES
       run: |
            sudo apt update
@@ -32,7 +39,7 @@ jobs:
 
     # --------------------------------------------------------------------------
 
-    - name: CONFIGURE CMake (SDL2)
+    - name: CONFIGURE CMake (SDL2 dynamic)
       run: >
            cmake
            -B '${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}'
@@ -44,7 +51,32 @@ jobs:
 
     # --------------------------------------------------------------------------
 
-    - name: BUILD (SDL2)
+    - name: BUILD (SDL2 dynamic)
+      run: >
+           cmake --build '${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}'
+           --config Release
+
+    # --------------------------------------------------------------------------
+
+    - name: CLEANUP BUILD DIR
+      run: rm -rf ${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}/*
+
+    # --------------------------------------------------------------------------
+
+    - name: CONFIGURE CMake (SDL2 static)
+      run: >
+           cmake
+           -B '${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}'
+           -DBUILD_VERSION_TEXT=${{ env.BUILD_VERSION_TEXT }}
+           -G Ninja
+           -DCMAKE_BUILD_TYPE=Release
+           -DBUILD_TESTS=OFF
+           -DUSE_SDL=ON
+           -DSTATIC_SDL=ON
+
+    # --------------------------------------------------------------------------
+
+    - name: BUILD (SDL2 static)
       run: >
            cmake --build '${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}'
            --config Release

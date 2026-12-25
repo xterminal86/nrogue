@@ -26,7 +26,11 @@ extern std::unordered_map<uint64_t, GameObject*> GameObjectsById;
 // The usual: another day - same shit.
 //
 #ifdef USE_SDL
-#include "SDL2/SDL.h"
+  #ifdef STATIC_SDL
+  #include "SDL.h"
+  #else
+  #include <SDL2/SDL.h>
+  #endif
 #endif
 
 #include "enumerations.h"

@@ -51,12 +51,14 @@ else()
   add_definitions(-DDEBUG_BUILD)
 endif()
 
-if (USE_SDL)  
+if (USE_SDL)
   if (NOT STATIC_SDL)
     find_package(SDL2 REQUIRED)
+    message("--- Will link against dynamic SDL2")
     message("*** SDL2 library found at: '${SDL2_INCLUDE_DIRS}'")
     message("*** SDL2_LIBRARIES:        '${SDL2_LIBRARIES}'")
   else()
+    message("--- Will build static version of SDL2")
     add_definitions(-DSTATIC_SDL)
 
     set(SDL_SHARED   OFF CACHE BOOL "" FORCE)
@@ -162,7 +164,7 @@ endif()
 if (WIN32)
   add_executable(
     ${TARGET_NAME}
-    # This gets rid of 'undefined reference to __cdecl main()' or something if 
+    # This gets rid of 'undefined reference to __cdecl main()' or something if
     # building in MS Visual Studio.
     WIN32
     ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
@@ -176,13 +178,13 @@ else()
   )
 endif()
 
-if (USE_SDL)  
+if (USE_SDL)
   if (WIN32)
     target_link_libraries(
-      ${TARGET_NAME}     
+      ${TARGET_NAME}
 
-      # This will be an empty string if you're building with MS compiler. 
-      ${MINGW32_LIBRARY} 
+      # This will be an empty string if you're building with MS compiler.
+      ${MINGW32_LIBRARY}
 
       ${SDL2MAIN_LIBRARY}
       ${SDL2_LIBRARY}

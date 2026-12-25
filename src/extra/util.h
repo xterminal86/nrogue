@@ -42,7 +42,11 @@
     #define DebugLog(format, ...)
   #endif
 #else
-#include "SDL2/SDL.h"
+  #ifdef STATIC_SDL
+    #include "SDL.h"
+  #else
+    #include <SDL2/SDL.h>
+  #endif
   #ifdef DEBUG_BUILD
     #define DebugLog(format, ...) SDL_Log(format, ##__VA_ARGS__)
   #else

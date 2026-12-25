@@ -913,7 +913,11 @@ bool Application::InitCurses()
 
 #ifdef USE_SDL
 
+#ifdef STATIC_SDL
+#include "SDL.h"
+#else
 #include <SDL2/SDL.h>
+#endif
 
 // =============================================================================
 
