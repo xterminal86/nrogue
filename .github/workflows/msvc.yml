@@ -32,9 +32,9 @@ jobs:
 
       - name: PRINTOUT
         run: |
-             ls -la
-             ls -la third_party/SDL
-             ls -la third_party/SDL/include
+             ls
+             ls third_party/SDL
+             ls third_party/SDL/include
 
       - name: CONFIGURE CMAKE
         run: >
