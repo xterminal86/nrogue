@@ -30,7 +30,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: PRINTOUT:
+      - name: PRINTOUT
         run: |
              ls -la
              ls -la third_party/SDL

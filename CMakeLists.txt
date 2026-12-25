@@ -178,17 +178,34 @@ else()
   )
 endif()
 
+if (STATIC_SDL)
+  target_include_directories(
+    ${TARGET_NAME}
+    PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL/include
+  )
+endif()
+
 if (USE_SDL)
   if (WIN32)
-    target_link_libraries(
-      ${TARGET_NAME}
+    if (NOT STATIC_SDL)
+      target_link_libraries(
+        ${TARGET_NAME}
 
-      # This will be an empty string if you're building with MS compiler.
-      ${MINGW32_LIBRARY}
+        # This will be an empty string if you're building with MS compiler.
+        ${MINGW32_LIBRARY}
 
-      ${SDL2MAIN_LIBRARY}
-      ${SDL2_LIBRARY}
-    )
+        ${SDL2MAIN_LIBRARY}
+        ${SDL2_LIBRARY}
+      )
+    else()
+      target_link_libraries(
+        ${TARGET_NAME}
+        PUBLIC
+        SDL2::SDL2main
+        SDL2::SDL2-static
+      )
+    endif()
   else()
     if (NOT STATIC_SDL)
       target_link_libraries(${TARGET_NAME} PUBLIC ${SDL2_LIBRARIES})
