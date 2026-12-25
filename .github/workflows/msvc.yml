@@ -30,6 +30,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: PRINTOUT:
+        run: |
+             ls -la
+             ls -la third_party/SDL
+             ls -la third_party/SDL/include
+
       - name: CONFIGURE CMAKE
         run: >
              cmake

@@ -146,7 +146,7 @@ if (USE_SDL)
     target_include_directories(
       ${OBJECT_LIB_NAME}
       PUBLIC
-      third_party/SDL/include
+      ${CMAKE_CURRENT_SOURCE_DIR}/third_party/SDL/include
     )
   endif()
 else()
