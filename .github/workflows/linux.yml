@@ -22,13 +22,15 @@ jobs:
 
     - name: CHECKOUT
       uses: actions/checkout@v3
+      with:
+        submodules: recursive
 
     # --------------------------------------------------------------------------
 
     - name: PRINTOUT
       run: |
            ls -la
-           ls -la third_party/
+           ls -la third_party/SDL
 
     # --------------------------------------------------------------------------
 
