@@ -15,7 +15,11 @@
 
 #ifdef USE_SDL
 
+  #ifdef STATIC_SDL
+  #include "SDL_keycode.h"
+  #else
   #include <SDL2/SDL_keycode.h>
+  #endif
 
   #define NUMPAD_7  SDLK_KP_7
   #define NUMPAD_8  SDLK_KP_8

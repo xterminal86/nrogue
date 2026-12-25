@@ -55,7 +55,7 @@ jobs:
         shell: msys2 {0}
 
     steps:
-      # --------------------------------------------------------------------------
+      # ------------------------------------------------------------------------
 
       - name: LIST MSYS INSTALLATION
         if: false
@@ -71,7 +71,7 @@ jobs:
           echo "--- ls C:/msys64/ ---"
           ls C:/msys64/
 
-      # --------------------------------------------------------------------------
+      # ------------------------------------------------------------------------
 
       - name: CHECKOUT
         uses: actions/checkout@v3
@@ -98,7 +98,7 @@ jobs:
             mingw-w64-ucrt-x86_64-SDL2
             mingw-w64-ucrt-x86_64-7zip
 
-      # --------------------------------------------------------------------------
+      # ------------------------------------------------------------------------
 
       - name: PRINT ENV
         if: false
@@ -116,13 +116,13 @@ jobs:
           echo "--- /ucrt64/include/SDL2 ---"
           ls /ucrt64/include/SDL2
 
-      # --------------------------------------------------------------------------
+      # ------------------------------------------------------------------------
 
       - name: CONFIGURE CMake (Release)
         #
         # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is
-        # only required if you are using a single-configuration generator such as
-        # make. See:
+        # only required if you are using a single-configuration generator such
+        # as make. See:
         #
         # https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
         #

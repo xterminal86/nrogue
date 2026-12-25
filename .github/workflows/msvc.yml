@@ -31,17 +31,6 @@ jobs:
           submodules: recursive
 
       - name: CONFIGURE CMAKE
-        #run: >
-        #  cmake
-        #  -B ${{github.workspace}}/${{ env.BUILD_DIR_REL }}
-        #  -DBUILD_VERSION_TEXT=${{ env.BUILD_VERSION_TEXT }}
-        #  -DCMAKE_BUILD_TYPE=Release
-        #  -DBUILD_TESTS=OFF
-        #  -DUSE_SDL=ON
-        #  -DSDL2_DIR=${{github.workspace}}/SDL2
-        #  -DSDL2_INCLUDE_DIR=${{github.workspace}}/SDL2/x86_64-w64-mingw32/include
-        #  -DSDL2MAIN_LIBRARY=${{github.workspace}}/SDL2/x86_64-w64-mingw32/lib/libSDL2main.a
-        #  -DSDL2_LIBRARY=${{github.workspace}}/SDL2/x86_64-w64-mingw32/lib/libSDL2.dll.a
         run: >
              cmake
              -B ${{github.workspace}}/${{ env.BUILD_DIR_REL }}
@@ -57,7 +46,7 @@ jobs:
              --build ${{github.workspace}}/${{ env.BUILD_DIR_REL }}
              --config Release
 
-      # --------------------------------------------------------------------------
+      # ------------------------------------------------------------------------
 
       - name: AFTER BUILD
         if: false
@@ -80,7 +69,6 @@ jobs:
         run: |
           mkdir '${{ env.PACK_DIR }}'
           cp '${{github.workspace}}/${{ env.BUILD_DIR_REL }}/Release/nrogue.exe' '${{ env.PACK_DIR }}/'
-          cp '${{github.workspace}}/SDL2.dll' '${{ env.PACK_DIR }}/'
           cp '${{github.workspace}}/config-template.txt' '${{ env.PACK_DIR }}/'
           cp '${{github.workspace}}/resources/graphic-tiles.bmp' '${{ env.PACK_DIR }}/'
 
