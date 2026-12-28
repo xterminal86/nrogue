@@ -7,6 +7,28 @@ set (CMAKE_CXX_STANDARD_REQUIRED On)
 # library does nothing, so tests will actually compile if project has STATIC_SDL
 # on.
 #
+# ------------------------------------------------------------------------------
+function (LinkShit targetName)
+  if (USE_SDL)
+    find_package(SDL2 REQUIRED)
+    include_directories(${SDL2_INCLUDE_DIRS})
+
+    if (WIN32)
+      target_link_libraries(${targetName} ${MINGW32_LIBRARY}
+                                          ${SDL2MAIN_LIBRARY}
+                                          ${SDL2_LIBRARY})
+    else()
+      target_link_libraries(${targetName} ${SDL2_LIBRARIES})
+    endif()
+
+  else()
+    find_package(Curses REQUIRED)
+    include_directories(${CURSES_INCLUDE_DIRS})
+    target_link_libraries(${targetName} ${CURSES_LIBRARIES})
+  endif()
+endfunction()
+# ------------------------------------------------------------------------------
+
 add_subdirectory(general-tests)
 add_subdirectory(dg-tunneler)
 add_subdirectory(dg-tunneler-bt)
