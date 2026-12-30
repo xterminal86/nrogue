@@ -3,67 +3,41 @@
 
 #include "util.h"
 
-void ConsoleTest()
+const std::string Line80(80, '=');
+
+void DumpMap(const StringV& map)
 {
-  StringV map =
+  StringV res;
+
+  size_t index = 0;
+  for (auto& line : map)
   {
-      "###########"
-    , "#.........#"
-    , "#.........#"
-    , "#.........#"
-    , "#.........#"
-    , "#.#.#.#.#.#"
-    , "#.........#"
-    , "#....x....#"
-    , "#.........#"
-    , "#.........#"
-    , "###########"
-  };
-
-  const StringV expected =
-  {
-      "   #####   "
-    , "#   ...   #"
-    , "#.  ...  .#"
-    , "#.. ... ..#"
-    , "  .  .  .  "
-    , "#.#.#.#.#.#"
-    , "#.........#"
-    , "#....x....#"
-    , "#.........#"
-    , "#.........#"
-    , "###########"
-  };
-
-  const std::string decor(80, '=');
-
-  using PairI = std::pair<int, int>;
-
-  int playerPosX = 0;
-  int playerPosY = 0;
-
-  for (size_t x = 0; x < map[0].length(); x++)
-  {
-    for (size_t y = 0; y < map.size(); y++)
-    {
-      if (map[x][y] == 'x')
-      {
-        map[x][y] = '.';
-        playerPosX = x;
-        playerPosY = y;
-        goto exitFor;
-      }
-    }
+    printf("%u: %s\n", (index % 10), line.data());
+    res.push_back(line);
+    index++;
   }
 
-exitFor:
+  printf("   ");
 
-  printf("Player pos: <%d,%d>\n\n", playerPosX, playerPosY);
+  for (size_t i = 0; i < map[0].length(); i++)
+  {
+    printf("%u", (i % 10));
+  }
 
-  //
-  // Ported from :
-  // https://journal.stuffwithstuff.com/2015/09/07/what-the-hero-sees/
-  //
+  printf("\n");
+}
+
+// =============================================================================
+
+//
+// Ported from :
+// https://journal.stuffwithstuff.com/2015/09/07/what-the-hero-sees/
+//
+void PortedFromJs(int playerPosX,
+                  int playerPosY,
+                  StringV& map,
+                  const StringV& expected)
+{
   auto TransformOctant =
   [](const int row, const int col, const uint8_t octant) -> PairI
   {
@@ -100,7 +74,7 @@ exitFor:
       printf("\n");
     }
 
-    printf("%s\n", decor.data());
+    printf("%s\n", Line80.data());
   }
 
   struct Shadow
@@ -221,7 +195,8 @@ exitFor:
     return Shadow { topLeft, bottomRight };
   };
 
-  auto RefreshOctant = [&TransformOctant, &ProjectTile, playerPosX, playerPosY, &map]
+  auto RefreshOctant =
+  [&TransformOctant, &ProjectTile, playerPosX, playerPosY, &map]
   (const Position& hero, const uint8_t octant)
   {
     ShadowLine line;
@@ -299,10 +274,19 @@ exitFor:
   size_t index = 0;
   for (auto& line : map)
   {
-    printf("%4u: %s\n", index, line.data());
+    printf("%u: %s\n", (index % 10), line.data());
     res.push_back(line);
     index++;
   }
+
+  printf("   ");
+
+  for (size_t i = 0; i < map[0].length(); i++)
+  {
+    printf("%u", (i % 10));
+  }
+
+  printf("\n");
 
   if (map.size() != expected.size())
   {
@@ -329,6 +313,151 @@ exitFor:
       printf("Looks fine.\n");
     }
   }
+}
+
+// =============================================================================
+
+void Implemented(int playerPosX,
+                 int playerPosY,
+                 StringV& map,
+                 const StringV& expected)
+{
+  // One octant for now.
+  //
+  //      columns
+  //      .
+  //     .^
+  //    .^|
+  //   .^||
+  //  . |||
+  // x.....
+  // ----->
+  // 012345
+  //      depth
+  int depth = 1;
+
+  double slopeStart = 0.0;
+  double slopeEnd   = 1.0;
+
+  const int maxDepth = 3; //map[0].length() - 1;
+
+  char curCell  = '\0';
+  char prevCell = '\0';
+
+  for (depth = 1; depth < maxDepth; depth++)
+  {
+    printf("depth = %d, s: %.2f e: %.2f\n", depth, slopeStart, slopeEnd);
+
+    int end = (int)slopeEnd * depth;
+
+    for (int column = (int)slopeStart; column <= end; column++)
+    {
+      int toMapX = playerPosY + depth;
+      int toMapY = playerPosX - column;
+
+      if (toMapX < 0 or toMapY < 0)
+      {
+        break;
+      }
+
+      curCell = map[toMapX][toMapY];
+
+      if (curCell == '.' and prevCell == '#')
+      {
+        printf("%.2f %.2f\n", ((double)column - 0.5), ((double)depth - 0.5));
+        slopeStart = ((double)column - 0.5) / ((double)depth - 0.5);
+        printf("  new slope start = %.2f\n", slopeStart);
+      }
+
+      prevCell = curCell;
+
+      printf("  %d %d (%d %d) '%c'\n",
+             depth, column,
+             toMapX, toMapY,
+             curCell);
+    }
+  }
+}
+
+// =============================================================================
+
+void ConsoleTest()
+{
+  /*
+  StringV map =
+  {
+      "###########"
+    , "#.........#"
+    , "#.........#"
+    , "#.........#"
+    , "#.........#"
+    , "#.#.#.#.#.#"
+    , "#.........#"
+    , "#....x....#"
+    , "#.........#"
+    , "#.........#"
+    , "###########"
+  };
+
+  const StringV expected =
+  {
+      "   #####   "
+    , "#   ...   #"
+    , "#.  ...  .#"
+    , "#.. ... ..#"
+    , "  .  .  .  "
+    , "#.#.#.#.#.#"
+    , "#.........#"
+    , "#....x....#"
+    , "#.........#"
+    , "#.........#"
+    , "###########"
+  };
+  */
+
+  StringV map =
+  {
+      "######"
+    , "#....#"
+    , "#x#..#"
+    , "#....#"
+    , "######"
+  };
+
+  DumpMap(map);
+
+  const StringV expected =
+  {
+      "#####"
+    , "#...#"
+    , "#...#"
+    , "#...#"
+    , "#####"
+  };
+
+  int playerPosX = 0;
+  int playerPosY = 0;
+
+  for (size_t x = 0; x < map[0].length(); x++)
+  {
+    for (size_t y = 0; y < map.size(); y++)
+    {
+      if (map[x][y] == 'x')
+      {
+        map[x][y] = '.';
+        playerPosX = x;
+        playerPosY = y;
+        goto exitFor;
+      }
+    }
+  }
+
+exitFor:
+
+  printf("Player pos: <%d,%d>\n\n", playerPosX, playerPosY);
+
+  //PortedFromJs(playerPosX, playerPosY, map, expected);
+  Implemented(playerPosX, playerPosY, map, expected);
 }
 
 // =============================================================================

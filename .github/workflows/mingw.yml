@@ -200,6 +200,7 @@ jobs:
           cp '/ucrt64/bin/SDL2.dll' '${{ env.PACK_DIR }}/nrogue/'
           cp '${{github.workspace}}/config-template.txt' '${{ env.PACK_DIR }}/nrogue/'
           cp '${{github.workspace}}/resources/graphic-tiles.bmp' '${{ env.PACK_DIR }}/nrogue/'
+          cp '${{github.workspace}}/LICENSE' '${{ env.PACK_DIR }}/nrogue/'
 
       - name: PREPARE ARTIFACTS (Debug)
         if: false
@@ -209,6 +210,7 @@ jobs:
           cp '/ucrt64/bin/SDL2.dll' '${{ env.PACK_DIR }}/nrogue-dbg/'
           cp '${{github.workspace}}/config-template.txt' '${{ env.PACK_DIR }}/nrogue-dbg/'
           cp '${{github.workspace}}/resources/graphic-tiles.bmp' '${{ env.PACK_DIR }}/nrogue-dbg/'
+          cp '${{github.workspace}}/LICENSE' '${{ env.PACK_DIR }}/nrogue-dbg/'
 
       - name: PACK ARTIFACTS
         run: |

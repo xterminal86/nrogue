@@ -86,6 +86,7 @@ jobs:
         cp '${{github.workspace}}/${{ env.BUILD_DIR_LINUX }}/nrogue' '${{ env.PACK_DIR }}/'
         cp '${{github.workspace}}/config-template.txt' '${{ env.PACK_DIR }}/'
         cp '${{github.workspace}}/resources/graphic-tiles.bmp' '${{ env.PACK_DIR }}/'
+        cp '${{github.workspace}}/LICENSE' '${{ env.PACK_DIR }}/'
 
     # --------------------------------------------------------------------------
 
